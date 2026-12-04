@@ -3,7 +3,45 @@
   margin-bottom: $spacing-lg;
 }
 
+// Game of Life field behind the name; the name's letters act as walls
+.header-life {
+  position: relative;
+  padding: $spacing-sm 0;
+  margin-bottom: $spacing-sm;
+  overflow: hidden;
+
+  .ascii-art {
+    margin-bottom: 0;
+  }
+}
+
+.header-life-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: $font-mono;
+  font-size: 0.5rem;
+  line-height: 0.6;
+  color: $border-color;
+  letter-spacing: -0.05em;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+
+  @media (max-width: $breakpoint-sm) {
+    font-size: 0.28rem;
+    letter-spacing: -0.02em;
+  }
+}
+
 .ascii-art-link {
+  position: relative;
+  z-index: 1;
   text-decoration: none;
   display: block;
 
