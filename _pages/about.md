@@ -15,7 +15,7 @@ currently, i help fly 11000 satellites safely and autonomously as part of the [s
 
 professionally: GN&C, spacecraft flight software, robotics, reinforcement learning, simulation engineering
 
-unprofessionally: game theory, [incredibly long biographies](https://app.thestorygraph.com/profile/joshholder), strategy games, soccer, backpacking (wilderness and urban), making large wooden structures for the bit (see below)
+unprofessionally: strategy games, [incredibly long biographies](https://app.thestorygraph.com/profile/joshholder), soccer, backpacking (wilderness and urban), making large wooden structures for the bit (see below)
 
 {:refdef: style="text-align: center;"}
 ![mrworldwide](/assets/images/mrworldwide.jpg){: width="500px"}

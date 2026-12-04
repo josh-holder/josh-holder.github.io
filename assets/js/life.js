@@ -1,6 +1,6 @@
 // Conway's Game of Life - ASCII style with color decay.
 // Runs two boards: the footer strip, and a field in the header that flows
-// around the ASCII name (letters act as walls).
+// around the ASCII name and into the gaps between its letters.
 (function() {
   const CELL_ALIVE = '█';
   const CELL_DEAD = ' ';
@@ -11,6 +11,9 @@
   // Color interpolation from muted gold to gray (slightly dimmer than theme accent)
   const COLOR_ACCENT = { r: 204, g: 163, b: 0 };   // #cca300 - dimmed from #ffcc00
   const COLOR_MUTED = { r: 128, g: 128, b: 128 };  // #808080
+
+  // Cell kinds returned by opts.blocked
+  const OPEN = 0, WALL = 1, DIM = 2;
 
   // Get color for a given age (1 = freshest/most colored)
   function getColor(age) {
@@ -34,14 +37,14 @@
 
   // A single Game of Life board rendered into a <pre>.
   //   opts.cols / opts.rows  fixed size, or omitted to fill opts.sizeTo
-  //   opts.blocked(x, y)     cells that can never be alive (walls)
+  //   opts.blocked(x, y)     OPEN, WALL (never alive) or DIM (seeded more sparsely)
   //   opts.pointerTarget     element that receives mouse events
   //   opts.clickToReset      reset the board on click
   function createBoard(container, opts) {
     let cols = opts.cols || 0;
     let rows = opts.rows || 0;
     let grid = [];  // stores age: 0 = dead, 1+ = alive with age
-    let wall = [];  // true where cells may never live
+    let wall = [];  // cell kind: OPEN, WALL or DIM
     let cell = { w: 1, h: 1 };
     let running = false;
     let timer = null;
@@ -58,7 +61,7 @@
       for (let y = 0; y < rows; y++) {
         wall[y] = [];
         for (let x = 0; x < cols; x++) {
-          wall[y][x] = opts.blocked ? opts.blocked(x, y, cell) : false;
+          wall[y][x] = opts.blocked ? opts.blocked(x, y, cell) : OPEN;
         }
       }
     }
@@ -69,7 +72,8 @@
       for (let y = 0; y < rows; y++) {
         grid[y] = [];
         for (let x = 0; x < cols; x++) {
-          grid[y][x] = !wall[y][x] && Math.random() < density ? MAX_AGE : 0;
+          const p = wall[y][x] === WALL ? 0 : wall[y][x] === DIM ? density * 0.8 : density;
+          grid[y][x] = Math.random() < p ? MAX_AGE : 0;
         }
       }
     }
@@ -99,7 +103,7 @@
       for (let y = 0; y < rows; y++) {
         newGrid[y] = [];
         for (let x = 0; x < cols; x++) {
-          if (wall[y][x]) { newGrid[y][x] = 0; continue; }
+          if (wall[y][x] === WALL) { newGrid[y][x] = 0; continue; }
           const { count: neighbors, minAge } = getNeighborInfo(x, y);
           const currentAge = grid[y][x];
           const alive = currentAge > 0;
@@ -217,7 +221,7 @@
         for (let dx = -1; dx <= 1; dx++) {
           const x = (gridX + dx + cols) % cols;
           const y = (gridY + dy + rows) % rows;
-          if (x >= 0 && x < cols && y >= 0 && y < rows && !wall[y][x]) {
+          if (x >= 0 && x < cols && y >= 0 && y < rows && wall[y][x] !== WALL) {
             if (Math.random() < 0.75) { // 75% chance to spawn each cell
               grid[y][x] = FRESH_AGE; // Start with fresh color
             }
@@ -232,40 +236,51 @@
     };
   }
 
-  // Header: walls covering the ASCII name, plus a margin so it stays legible.
-  function nameMask(box, namePre) {
-    const PAD = 2; // cells of breathing room around the name
-    // Each row of the name is solid from its first to last glyph, so life
-    // flows around a clean silhouette instead of filling gaps in letters.
+  // Header: each letter of the ASCII name is a solid wall (taken from the
+  // hand-drawn silhouette next to it in the header), so life can wander into
+  // the gaps between letters but never into them. Open cells inside or near
+  // the name are DIM: same rules, just seeded more sparsely so the name
+  // isn't crowded on load.
+  function nameMask(box, namePre, silhouette) {
+    const PAD = 2; // cells of margin around the name treated as DIM
+    const rows = silhouette.textContent.replace(/^\n/, '').split('\n');
     const spans = namePre.textContent.replace(/^\n/, '').split('\n').map(function(line) {
       const first = line.search(/\S/);
       return first < 0 ? null : [first, line.trimEnd().length - 1];
     });
-    const style = window.getComputedStyle(namePre);
-    const ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = style.font || `${style.fontSize} ${style.fontFamily}`;
-    const charW = ctx.measureText('M').width;
-    const lineH = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+    let offX = 0, offY = 0, charW = 1, lineH = 1;
 
-    function glyphAt(px, py) {
+    function measure() {
+      const style = window.getComputedStyle(namePre);
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      charW = ctx.measureText('M').width;
+      lineH = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
       const boxRect = box.getBoundingClientRect();
       const nameRect = namePre.getBoundingClientRect();
-      const nx = px - (nameRect.left - boxRect.left) + namePre.scrollLeft;
-      const ny = py - (nameRect.top - boxRect.top);
-      if (nx < 0 || ny < 0) return false;
-      const span = spans[Math.floor(ny / lineH)];
-      if (!span) return false;
-      const col = Math.floor(nx / charW);
-      return col >= span[0] && col <= span[1];
+      offX = nameRect.left - boxRect.left - namePre.scrollLeft;
+      offY = nameRect.top - boxRect.top;
+    }
+
+    // Name character (row, col) under a point in the box, or null
+    function charAt(px, py) {
+      if (px < offX || py < offY) return null;
+      return { row: Math.floor((py - offY) / lineH), col: Math.floor((px - offX) / charW) };
     }
 
     return function(x, y, cell) {
+      if (x === 0 && y === 0) measure(); // fresh layout each relayout
+      const cx = (x + 0.5) * cell.w, cy = (y + 0.5) * cell.h;
+      const here = charAt(cx, cy);
+      if (here && rows[here.row] && rows[here.row][here.col] === '#') return WALL;
       for (let dy = -PAD; dy <= PAD; dy++) {
         for (let dx = -PAD; dx <= PAD; dx++) {
-          if (glyphAt((x + dx + 0.5) * cell.w, (y + dy + 0.5) * cell.h)) return true;
+          const p = charAt(cx + dx * cell.w, cy + dy * cell.h);
+          const span = p && spans[p.row];
+          if (span && p.col >= span[0] && p.col <= span[1]) return DIM;
         }
       }
-      return false;
+      return OPEN;
     };
   }
 
@@ -278,12 +293,13 @@
     const header = document.querySelector('.header-life');
     const headerCanvas = header && header.querySelector('.header-life-canvas');
     const namePre = header && header.querySelector('.ascii-art pre');
-    if (header && headerCanvas && namePre) {
+    const silhouette = header && header.querySelector('.name-silhouette');
+    if (header && headerCanvas && namePre && silhouette) {
       const reduceMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const board = createBoard(headerCanvas, {
         sizeTo: header,
-        blocked: nameMask(header, namePre),
+        blocked: nameMask(header, namePre, silhouette),
         pointerTarget: header,
         density: 0.25,
         still: reduceMotion

@@ -17,11 +17,10 @@ layout: default
   <hr class="divider">
 
   <section class="recent-posts">
-    <h2 class="section-title">// recent writings</h2>
+    <h2 class="section-title">// recent</h2>
 
     <ul class="post-list">
-      {% assign featured_posts = site.posts | where_exp: "post", "post.categories contains 'featured'" %}
-      {% for post in featured_posts limit:5 %}
+      {% for post in site.posts limit:5 %}
       <li class="post-item">
         <span class="post-date">[{{ post.date | date: "%Y-%m-%d" }}]</span>
         <a href="{{ post.url | relative_url }}" class="post-link">{{ post.title }}</a>
