@@ -5,7 +5,7 @@ categories:
   - writings
   - featured
 tags:
-  - Spaceflight
+  - Space
 toc: true
 header:
   image: /assets/images/constellation_header.jpg

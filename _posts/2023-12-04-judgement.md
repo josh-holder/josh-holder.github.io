@@ -5,7 +5,7 @@ categories:
   - projects
   - featured
 tags:
-  - Game Theory
+  - Games
   - AI
 toc: true
 ---

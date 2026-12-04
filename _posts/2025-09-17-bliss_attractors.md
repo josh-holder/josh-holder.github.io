@@ -4,7 +4,6 @@ excerpt_separator: "<!--more-->"
 categories:
   - writings
 tags:
-  - Optimization
   - AI
 toc: true
 ---

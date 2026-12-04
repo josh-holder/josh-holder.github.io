@@ -5,7 +5,6 @@ categories:
   - projects
   - featured
 tags:
-  - Optimization
   - GNC
   - AI
 toc: true

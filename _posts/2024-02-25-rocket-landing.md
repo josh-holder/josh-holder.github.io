@@ -5,8 +5,7 @@ categories:
   - writings
 tags:
   - GNC
-  - Optimization
-  - Spaceflight
+  - Space
 toc: true
 header:
   image: /assets/images/Falcon-Heavy-Demo-Feb-2018-SpaceX-1-crop.jpg
