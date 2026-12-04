@@ -9,7 +9,7 @@ i started my career at NASA JSC where i wrote a good chunk of the [orion](https:
 
 i also have an interest in RL, which I explored in my stint in academia (see [google scholar](https://scholar.google.com/citations?view_op=list_works&hl=en&user=H9c37N4AAAAJ)).
 
-currently, i help fly 8000 satellites safely and autonomously as part of the [starlink](https://en.wikipedia.org/wiki/Starlink) GN&C team at spacex. this role and my experience w/ RL have made me passionate about the potentials and perils of next-gen autonomy systems - i've done some writing on this over on [substack](https://substack.com/@joshholder)!
+currently, i help fly 11000 satellites safely and autonomously as part of the [starlink](https://en.wikipedia.org/wiki/Starlink) GN&C team at spacex. this role and my experience w/ RL have made me passionate about the potentials and perils of next-gen autonomy systems - i've done some writing on this over on [substack](https://substack.com/@joshholder)!
 
 **an (incomplete) list of my interests and favorite photos:**
 

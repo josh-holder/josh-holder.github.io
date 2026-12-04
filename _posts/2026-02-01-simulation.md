@@ -14,6 +14,6 @@ body, p {
 }
 </style> -->
 
-In which I make the argument that writing effective simulations will become vitally important to shipping code safely and efficiently in a world with coding agents.
+The marginal dollar spent improving simulations in a world with agents will skyrocket.
 
-Read it on Substack: https://joshholder.substack.com/p/simulation-is-the-new-high-ground
+Read it on Substack: <https://joshholder.substack.com/p/simulation-is-the-new-high-ground>

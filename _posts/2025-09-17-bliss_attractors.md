@@ -17,4 +17,4 @@ body, p {
 
 In which I draw lessons from classical control theory to argue that LLM attractor states are more dangerous, and less blissful, than they seem.
 
-Read it on Substack: https://joshholder.substack.com/p/llms-spiritual-bliss-and-the-boeing
+Read it on Substack: <https://joshholder.substack.com/p/llms-spiritual-bliss-and-the-boeing>

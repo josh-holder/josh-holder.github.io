@@ -4,7 +4,7 @@ excerpt_separator: "<!--more-->"
 categories:
   - writings
 tags:
-  - GN&C
+  - GNC
   - Optimization
   - Spaceflight
 toc: true

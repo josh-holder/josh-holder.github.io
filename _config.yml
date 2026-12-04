@@ -6,6 +6,10 @@ description: >-
 github_username: josh-holder
 search: false
 
+# Realtime card table backend (see ~/code/cardtable). Empty until deployed;
+# the /cards/ page reads this to know where to connect.
+cardtable_server: ""
+
 # Build settings
 markdown: kramdown
 kramdown:
