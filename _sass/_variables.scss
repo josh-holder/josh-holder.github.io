@@ -1,13 +1,14 @@
-// Terminal Color Palette
-$bg-color: #0a0a0a;
-$text-color: #e0e0e0;
-$muted-color: #808080;
-$accent-color: #ffcc00;
-$accent-dim: #cc9900;
-$border-color: #333333;
-$code-bg: #1a1a1a;
+// Garden palette: eggshell paper, verdant ink
+$bg-color: #f5f1e4;      // eggshell
+$text-color: #24301f;    // deep forest ink
+$muted-color: #5f6857;   // lichen gray-green
+$accent-color: #2f7a3b;  // verdant green
+$accent-dim: #4f9a5a;    // new-leaf green (hover)
+$border-color: #dcd6c3;  // dried grass
+$code-bg: #ece7d6;       // parchment
 
 // Typography
+$font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 $font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
 $font-size-base: 16px;
 $font-size-small: 14px;

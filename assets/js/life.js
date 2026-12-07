@@ -4,13 +4,13 @@
 (function() {
   const CELL_ALIVE = '█';
   const CELL_DEAD = ' ';
-  const INTERVAL = 200; // ms between generations
+  const INTERVAL = 360; // ms between generations
   const MAX_AGE = 10; // generations until fully gray
   const FRESH_AGE = 1; // age for mouse-spawned cells
 
-  // Color interpolation from muted gold to gray (slightly dimmer than theme accent)
-  const COLOR_ACCENT = { r: 204, g: 163, b: 0 };   // #cca300 - dimmed from #ffcc00
-  const COLOR_MUTED = { r: 128, g: 128, b: 128 };  // #808080
+  // Color interpolation from fresh moss green to pale sage
+  const COLOR_ACCENT = { r: 74, g: 154, b: 82 };   // #4a9a52 fresh moss
+  const COLOR_MUTED = { r: 207, g: 214, b: 191 }; // #cfd6bf pale sage
 
   // Cell kinds returned by opts.blocked
   const OPEN = 0, WALL = 1, DIM = 2;

@@ -1,5 +1,5 @@
-// Syntax highlighting (Rouge - terminal theme)
-// Based on monokai-like terminal colors
+// Syntax highlighting (Rouge - garden theme)
+// Earthy tones tuned for the eggshell background
 
 .highlight {
   background-color: $code-bg;
@@ -21,18 +21,18 @@
 
   // Comments
   .c, .c1, .cm, .cs, .cp {
-    color: #6a9955;
+    color: #7d8a6a;
     font-style: italic;
   }
 
   // Errors
   .err {
-    color: #f44747;
+    color: #b2452f;
   }
 
   // Keywords
   .k, .kc, .kd, .kn, .kp, .kr, .kt {
-    color: #c586c0;
+    color: #7b4f8a;
   }
 
   // Operators
@@ -47,52 +47,52 @@
 
   // Names
   .n, .na, .nb, .nc, .nd, .ne, .nf, .ni, .nl, .nn, .no, .nt, .nv {
-    color: #9cdcfe;
+    color: #2d5f73;
   }
 
   // Function names
   .nf {
-    color: #dcdcaa;
+    color: #7a5a12;
   }
 
   // Class names
   .nc {
-    color: #4ec9b0;
+    color: #2f7a3b;
   }
 
   // Constants
   .no {
-    color: #4fc1ff;
+    color: #2b6a8f;
   }
 
   // Strings
   .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx {
-    color: #ce9178;
+    color: #9a5a2c;
   }
 
   // Numbers
   .m, .mi, .mf, .mh, .mo, .il {
-    color: #b5cea8;
+    color: #5f7d2e;
   }
 
   // Variables
   .nv, .vi, .vg, .vc {
-    color: #9cdcfe;
+    color: #2d5f73;
   }
 
   // Builtin
   .nb {
-    color: #4ec9b0;
+    color: #2f7a3b;
   }
 
   // Attribute names (HTML/XML)
   .na {
-    color: #9cdcfe;
+    color: #2d5f73;
   }
 
   // Tag names
   .nt {
-    color: #569cd6;
+    color: #2b5d8f;
   }
 
   // Generic
@@ -105,13 +105,13 @@
   }
 
   .gd {
-    color: #f44747;
-    background-color: rgba(244, 71, 71, 0.1);
+    color: #b2452f;
+    background-color: rgba(178,69,47,0.1);
   }
 
   .gi {
-    color: #6a9955;
-    background-color: rgba(106, 153, 85, 0.1);
+    color: #7d8a6a;
+    background-color: rgba(47,122,59,0.1);
   }
 
   // Prompt
@@ -127,7 +127,7 @@
 
   // Highlighted line
   .hll {
-    background-color: rgba(255, 204, 0, 0.1);
+    background-color: rgba(47,122,59,0.1);
   }
 }
 

@@ -60,7 +60,7 @@
     border: none;
     font-size: $font-size-smaller;
     line-height: 1.2;
-    color: $accent-color;
+    color: #111111; // name in near-black
     overflow-x: auto;
 
     @media (max-width: $breakpoint-sm) {
@@ -73,11 +73,6 @@
 .site-nav {
   margin-bottom: $spacing-md;
   font-size: $font-size-base;
-
-  .nav-prompt {
-    color: $accent-color;
-    margin-right: $spacing-xs;
-  }
 
   .nav-link {
     color: $text-color;
@@ -160,9 +155,9 @@
   }
 
   .tagline {
-    color: $accent-color;
-    font-size: $font-size-large;
-    margin-bottom: $spacing-md;
+    color: $text-color;
+    font-size: 1.25rem;
+    margin-bottom: 0;
   }
 
   .current {
@@ -291,4 +286,40 @@
       }
     }
   }
+}
+
+// Monospace accents: only dates and post metadata keep a typewriter feel
+// against the serif text
+.post-date,
+.post-meta {
+  font-family: $font-mono;
+}
+
+// Dot separators in nav and footer
+.sep {
+  color: #b5ae97;
+  margin: 0 0.6em;
+}
+
+// Small section labels read like a field guide, not a code comment
+.section-title,
+.tags-archive .tag-name {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: $muted-color;
+  letter-spacing: 0.01em;
+}
+
+.site-nav {
+  font-size: 1.1rem;
+
+  .nav-link.active {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.tags-archive .tag-cloud .tag-link {
+  font-style: italic;
 }
