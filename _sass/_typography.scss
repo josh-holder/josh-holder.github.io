@@ -105,6 +105,12 @@ table {
   margin: $spacing-md 0;
   border-collapse: collapse;
   font-size: $font-size-small;
+
+  // Wide tables scroll sideways in their own box on phones
+  @media (max-width: $breakpoint-md) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 th, td {
